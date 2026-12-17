@@ -12,22 +12,24 @@ interface LinksProps {
 }
 
 /**
- * Code always; Live only when deployed; Preview only once there is a
- * screenshot or deployment to show, since until then it would only repeat
- * the plate.
+ * Code when the repo is public; Live only when deployed; Preview only once
+ * there is a screenshot or deployment to show, since until then it would
+ * only repeat the plate.
  */
 const ProjectLinks = ({ project, onPreview }: LinksProps) => (
   <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2 text-[0.9375rem] font-medium">
-    <InkLink
-      href={project.github}
-      target="_blank"
-      rel="noopener noreferrer"
-      tone="accent"
-      arrow="out"
-      aria-label={`${project.title} source on GitHub`}
-    >
-      Code
-    </InkLink>
+    {project.github && (
+      <InkLink
+        href={project.github}
+        target="_blank"
+        rel="noopener noreferrer"
+        tone="accent"
+        arrow="out"
+        aria-label={`${project.title} source on GitHub`}
+      >
+        Code
+      </InkLink>
+    )}
     {project.live && (
       <InkLink
         href={project.live}

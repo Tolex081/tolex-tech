@@ -16,9 +16,11 @@ describe("project data", () => {
     expect(offenders.map((p) => p.title)).toEqual([]);
   });
 
-  it("gives every project a repo, description and tech list", () => {
+  it("gives every project a link, description and tech list", () => {
     for (const project of allProjects) {
-      expect(project.github, project.title).toMatch(/^https:\/\/github\.com\//);
+      // A private repo may leave out `github`, but then it must be live.
+      expect(project.github ?? project.live, project.title).toBeTruthy();
+      if (project.github) expect(project.github, project.title).toMatch(/^https:\/\/github\.com\//);
       expect(project.description.length, project.title).toBeGreaterThan(10);
       expect(project.tech.length, project.title).toBeGreaterThan(0);
     }

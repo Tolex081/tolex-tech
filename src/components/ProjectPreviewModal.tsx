@@ -29,7 +29,18 @@ const ProjectPreviewModal = ({ project, open, onOpenChange }: Props) => {
         </DialogHeader>
 
         <div className="relative aspect-video w-full overflow-hidden rounded-2xl ring-1 ring-inset ring-border">
-          {project.live ? (
+          {/* A screenshot wins over the live frame: some deployments refuse to be framed. */}
+          {project.image ? (
+            <img
+              src={project.image}
+              alt={`Screenshot of ${project.title}`}
+              width={1440}
+              height={810}
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover object-top"
+            />
+          ) : project.live ? (
             <iframe
               src={project.live}
               title={`${project.title} live preview`}
@@ -40,24 +51,16 @@ const ProjectPreviewModal = ({ project, open, onOpenChange }: Props) => {
               sandbox="allow-scripts allow-forms allow-popups"
               referrerPolicy="no-referrer"
             />
-          ) : project.image ? (
-            <img
-              src={project.image}
-              alt={`Screenshot of ${project.title}`}
-              width={800}
-              height={450}
-              loading="lazy"
-              decoding="async"
-              className="h-full w-full object-cover"
-            />
           ) : null}
         </div>
 
         <div className="flex flex-wrap items-baseline gap-x-8 gap-y-3 text-[0.9375rem]">
           <p className="text-muted-foreground">{project.tech.join(" · ")}</p>
-          <InkLink href={project.github} target="_blank" rel="noopener noreferrer" tone="accent" arrow="out">
-            View code
-          </InkLink>
+          {project.github && (
+            <InkLink href={project.github} target="_blank" rel="noopener noreferrer" tone="accent" arrow="out">
+              View code
+            </InkLink>
+          )}
           {project.live && (
             <InkLink href={project.live} target="_blank" rel="noopener noreferrer" tone="accent" arrow="out">
               Open live demo

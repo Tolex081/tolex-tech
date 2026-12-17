@@ -1,8 +1,14 @@
+import hackforgeShot from "@/assets/projects/hackforge.png";
+
 export interface Project {
   title: string;
   description: string;
   tech: string[];
-  github: string;
+  /**
+   * Public repositories only. Leave it out for a private repo and the
+   * "Code" link is hidden rather than sending visitors to a GitHub 404.
+   */
+  github?: string;
   /**
    * Only set this when a project is actually deployed somewhere.
    * Leave it undefined and the "live demo" link is hidden rather than
@@ -12,7 +18,8 @@ export interface Project {
   /**
    * A real screenshot of the running project, e.g.
    *   import spotify from "@/assets/projects/spotify.png";
-   * When absent, a themed cover is rendered instead of a stock photo.
+   * The preview shows it in place of the live site, so set one for any
+   * deployment that refuses to be framed (X-Frame-Options / frame-ancestors).
    */
   image?: string;
 }
@@ -23,6 +30,14 @@ export interface Project {
  * on GitHub rather than here.
  */
 export const featuredProjects: Project[] = [
+  {
+    title: "HackForge AI",
+    description:
+      "Turns a hackathon's rulebook into three project ideas you can defend to the judges. It extracts the brief, pulls related winners from a vault of 203 verified past projects, and scores a Practical, a Cross-Domain and a Frontier idea against the event's own criteria, with a 19-point technical blueprint for any idea you open. Upgrade mode audits a project you already have against a new hackathon. Ideas cite only verified winners; it never invents prizes or links.",
+    tech: ["Next.js", "TypeScript", "Gemini API", "Zod", "Tailwind CSS", "Vitest"],
+    live: "https://hackforge-flax.vercel.app",
+    image: hackforgeShot,
+  },
   {
     title: "Sui Money",
     description:
@@ -39,6 +54,9 @@ export const featuredProjects: Project[] = [
     github: "https://github.com/Tolex081/crewpass",
     live: "https://crewpass-steel.vercel.app",
   },
+];
+
+export const otherProjects: Project[] = [
   {
     title: "Atesta",
     description:
@@ -47,9 +65,6 @@ export const featuredProjects: Project[] = [
     github: "https://github.com/Tolex081/atesta",
     live: "https://atesta-near.vercel.app",
   },
-];
-
-export const otherProjects: Project[] = [
   {
     title: "CircuitWill",
     description:
