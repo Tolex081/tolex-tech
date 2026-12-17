@@ -58,6 +58,22 @@ export const featuredProjects: Project[] = [
 
 export const otherProjects: Project[] = [
   {
+    title: "SafeSettle",
+    description:
+      "See which of your Solana tokens you can really spend, and get paid in exact USDC by clients who hold any token. A wallet audit marks every holding Safe, High slippage or Risky with its reason. Invoices priced in USDC or a local currency (NGN, KES, GHS and more) settle through a Jupiter exact-out swap in one transaction, are checked on chain and leave a verified receipt. Live on Solana mainnet; built for CoinGecko's Long Tail hackathon.",
+    tech: ["Next.js", "TypeScript", "Solana", "Jupiter", "CoinGecko API", "Redis"],
+    github: "https://github.com/Tolex081/safesettle",
+    live: "https://safesettle-chi.vercel.app",
+  },
+  {
+    title: "Guardian KYA",
+    description:
+      "A pre-flight safety check for AI agents with crypto wallets on BNB Smart Chain. Before an agent installs a skill file, touches a contract or signs calldata, Guardian answers SAFE, CAUTION or DANGER: hard rules catch drainer tricks such as unlimited approvals and hidden prompt injection, and an AI judge explains the risk but can never lower the verdict. Verdicts can be recorded on a verified mainnet contract as a soulbound passport. Built for the BNB Chain Agent ID hackathon.",
+    tech: ["Next.js", "TypeScript", "Solidity", "Hardhat", "BNB Chain", "Claude API"],
+    github: "https://github.com/Tolex081/guardian-kya",
+    live: "https://guardian-kya.vercel.app",
+  },
+  {
     title: "Atesta",
     description:
       "Contribution records confirmed by the organisations that saw the work. An organisation reviews the evidence and issues a non-transferable credential NFT on NEAR; anyone can check it against the digest held on chain, and issuers can revoke or supersede it. NEAR Hackathon, NFT track.",

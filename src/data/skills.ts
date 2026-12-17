@@ -57,6 +57,8 @@ export const skillGroups: SkillGroup[] = [
     skills: [
       { name: "Sui & Walrus", level: "comfortable" },
       { name: "NEAR", level: "comfortable" },
+      { name: "Solana", level: "comfortable" },
+      { name: "BNB Chain", level: "comfortable" },
       { name: "Rust (smart contracts)", level: "learning" },
       { name: "Solidity & Foundry", level: "learning" },
       { name: "Sui Move", level: "learning" },
