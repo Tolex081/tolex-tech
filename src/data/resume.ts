@@ -29,7 +29,7 @@ export const experience: Role[] = [
     points: [
       "Design, build and deploy products end to end: React and Next.js interfaces, Node.js, Express and Hono APIs, PostgreSQL and Supabase data, and smart contracts in Rust and Solidity.",
       "Built Sui Money for the Total Recall hackathon, and CrewPass and Atesta for the NEAR Hackathon NFT track, each designed, built and deployed inside the hackathon window.",
-      "Put AI to work inside products on the Claude and Gemini APIs, keeping keys server-side and guarding model output in code (ReplyGuy, VitaRecall, MoonPay Love Card).",
+      "Put AI to work inside products on the Claude and Gemini APIs, keeping keys server-side and guarding model output in code (HackForge AI, ReplyGuy, VitaRecall).",
       "Ship with Vitest and Playwright tests, GitHub Actions CI, threat models for on-chain code, and README notes that say plainly what runs on testnet and what on mainnet.",
     ],
   },
@@ -92,6 +92,14 @@ const byTitle = (title: string): Project => {
 /** The builds a reviewer should read first, with what each one proves. */
 export const selectedProjects: ResumeProject[] = [
   {
+    project: byTitle("HackForge AI"),
+    when: "Dec 2026",
+    points: [
+      "Turns a hackathon's rules into three ideas scored against the event's own judging criteria, each grounded in a vault of 203 verified past winners, with a 19-point technical blueprint per idea.",
+      "Upgrade mode audits an existing project against a new hackathon. Lineage is checked in code so ideas never cite unverified winners; Gemini sits behind a provider interface with model fallback on outages and quota limits.",
+    ],
+  },
+  {
     project: byTitle("Sui Money"),
     when: "Oct – Nov 2026",
     points: [
@@ -122,17 +130,15 @@ export const selectedProjects: ResumeProject[] = [
       "A money will on X Layer where an agent can only propose payments; rule circuits (daily cap, payee whitelist, confirmations, freeze) decide what moves. Contracts and circuits tested; mainnet deployment prepared, not yet run.",
     ],
   },
-  {
-    project: byTitle("VitaRecall"),
-    when: "Sep – Oct 2026",
-    points: [
-      "Care companion with Gemini replies that recall from Walrus Memory on mainnet, Telegram sign-in, care notes and chat history. A hackathon pilot on fictional patient data.",
-    ],
-  },
 ];
 
 /** One line each: the rest of the shipped work. */
 export const moreProjects: { project: Project; when: string; line: string }[] = [
+  {
+    project: byTitle("VitaRecall"),
+    when: "Sep – Oct 2026",
+    line: "Gemini care companion with recall from Walrus Memory on mainnet; a hackathon pilot on fictional patient data.",
+  },
   {
     project: byTitle("ReplyGuy"),
     when: "Aug 2026",
