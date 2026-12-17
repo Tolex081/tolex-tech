@@ -12,7 +12,7 @@ import { featuredProjects, otherProjects, type Project } from "@/data/projects";
  */
 
 export const summary =
-  "Full-stack developer who ships whole products: the interface, the API, the database and the smart contract. I build across web, Web3 and AI with TypeScript, React, Next.js, Node.js and PostgreSQL, on Sui, NEAR and EVM chains, and on the Claude and Gemini APIs. Every project ships deployed, tested, and with honest notes on what is live and what isn't.";
+  "Full-stack developer who ships whole products: the interface, the API, the database and the smart contract. I build across web, Web3 and AI with TypeScript, React, Next.js, Node.js and PostgreSQL, on Sui, Solana, NEAR and BNB Chain, and on the Claude and Gemini APIs. Every project ships deployed, tested, and with honest notes on what is live and what isn't.";
 
 export interface Role {
   title: string;
@@ -28,7 +28,7 @@ export const experience: Role[] = [
     when: "2025 – Present",
     points: [
       "Design, build and deploy products end to end: React and Next.js interfaces, Node.js, Express and Hono APIs, PostgreSQL and Supabase data, and smart contracts in Rust and Solidity.",
-      "Built Sui Money for the Total Recall hackathon, and CrewPass and Atesta for the NEAR Hackathon NFT track, each designed, built and deployed inside the hackathon window.",
+      "Built SafeSettle for CoinGecko's Long Tail hackathon on Solana, Guardian KYA for the BNB Chain Agent ID hackathon, Sui Money for Total Recall, and CrewPass and Atesta for the NEAR Hackathon NFT track, each designed, built and deployed inside the hackathon window.",
       "Put AI to work inside products on the Claude and Gemini APIs, keeping keys server-side and guarding model output in code (HackForge AI, ReplyGuy, VitaRecall).",
       "Ship with Vitest and Playwright tests, GitHub Actions CI, threat models for on-chain code, and README notes that say plainly what runs on testnet and what on mainnet.",
     ],
@@ -100,6 +100,22 @@ export const selectedProjects: ResumeProject[] = [
     ],
   },
   {
+    project: byTitle("SafeSettle"),
+    when: "Dec 2026",
+    points: [
+      "Solana wallet audit that rates every holding Safe, High slippage or Risky by liquidity and price impact, with a plain-language diagnosis of where losses came from.",
+      "USDC invoices payable with any liquid token: a Jupiter exact-out swap in one versioned transaction pays the merchant the exact amount, verified on chain. Live on mainnet.",
+    ],
+  },
+  {
+    project: byTitle("Guardian KYA"),
+    when: "Nov – Dec 2026",
+    points: [
+      "Safety check an AI agent calls before touching a contract, a skill file or calldata on BNB Chain; deterministic guardrails set a floor the AI judge can raise but never lower.",
+      "Verdicts are signed (EIP-712) and recorded on a verified mainnet contract as a soulbound passport; ships as an installable agent skill.",
+    ],
+  },
+  {
     project: byTitle("Sui Money"),
     when: "Oct – Nov 2026",
     points: [
@@ -115,25 +131,20 @@ export const selectedProjects: ResumeProject[] = [
       "On sale the buyer takes over the account and the seller keeps no way back in.",
     ],
   },
-  {
-    project: byTitle("Atesta"),
-    when: "Nov 2026",
-    points: [
-      "Contribution records confirmed by the organisations that saw the work, issued as non-transferable credential NFTs on NEAR.",
-      "Anyone can verify a credential against its on-chain digest; issuers can revoke or supersede it.",
-    ],
-  },
-  {
-    project: byTitle("CircuitWill"),
-    when: "Nov 2026",
-    points: [
-      "A money will on X Layer where an agent can only propose payments; rule circuits (daily cap, payee whitelist, confirmations, freeze) decide what moves. Contracts and circuits tested; mainnet deployment prepared, not yet run.",
-    ],
-  },
 ];
 
 /** One line each: the rest of the shipped work. */
 export const moreProjects: { project: Project; when: string; line: string }[] = [
+  {
+    project: byTitle("Atesta"),
+    when: "Nov 2026",
+    line: "Contribution records confirmed by the organisations that saw the work, as revocable credential NFTs on NEAR.",
+  },
+  {
+    project: byTitle("CircuitWill"),
+    when: "Nov 2026",
+    line: "Money will on X Layer: an agent proposes payments, your rule circuits decide what moves. Solidity, Foundry.",
+  },
   {
     project: byTitle("VitaRecall"),
     when: "Sep – Oct 2026",
