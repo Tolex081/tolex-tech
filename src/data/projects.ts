@@ -1,3 +1,4 @@
+import examStudioShot from "@/assets/projects/exam-studio.png";
 import hackforgeShot from "@/assets/projects/hackforge.png";
 
 export interface Project {
@@ -57,6 +58,21 @@ export const featuredProjects: Project[] = [
 ];
 
 export const otherProjects: Project[] = [
+  {
+    title: "Exam Studio",
+    description:
+      "Exam papers for a nursery and primary school in Ilorin. A teacher picks the class, the subject and the topics they taught; the app writes the objective and theory questions, sets the marks and lays out the paper with its marking guide, ready to download as Word or PDF, or to print.",
+    tech: ["React", "Vite", "Gemini API", "docx", "jsPDF"],
+    live: "https://school-exam-studio.vercel.app",
+    image: examStudioShot,
+  },
+  {
+    title: "Priscilla Adorned",
+    description:
+      "A portfolio site for a fashion designer in Warri. Visitors browse her bridal, ankara, corporate and ready-to-wear pieces, open one to see it closer, and ask about it on WhatsApp with the message already written. The gallery runs on Sanity, so new pieces go up without touching the code.",
+    tech: ["Next.js", "TypeScript", "Sanity", "GSAP"],
+    live: "https://priscilla-adorned.vercel.app",
+  },
   {
     title: "SafeSettle",
     description:
