@@ -136,6 +136,16 @@ export const selectedProjects: ResumeProject[] = [
 /** One line each: the rest of the shipped work. */
 export const moreProjects: { project: Project; when: string; line: string }[] = [
   {
+    project: byTitle("Exam Studio"),
+    when: "Oct – Nov 2026",
+    line: "Exam papers and marking guides from a school's topics, as Word or PDF, for a primary school in Ilorin. React, Gemini.",
+  },
+  {
+    project: byTitle("Priscilla Adorned"),
+    when: "Nov 2026",
+    line: "Portfolio site for a Warri fashion designer: pieces by style, orders on WhatsApp. Next.js, Sanity.",
+  },
+  {
     project: byTitle("Atesta"),
     when: "Nov 2026",
     line: "Contribution records confirmed by the organisations that saw the work, as revocable credential NFTs on NEAR.",
